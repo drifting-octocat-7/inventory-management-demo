@@ -5,7 +5,7 @@ export function addStock(current, quantity) {
 
 export function removeStock(current, quantity) {
   validate(current, quantity);
-  if (quantity > current) throw new RangeError('Insufficient stock');
+  if (quantity >= current) throw new RangeError('Insufficient stock');
   return current - quantity;
 }
 
