@@ -1,6 +1,12 @@
 export function addStock(current, quantity) {
   validate(current, quantity);
-  return current + quantity;
+
+  const newStock = current + quantity;
+  if(!Number.isSafeInteger(newStock)) {
+    throw new RangeError('Stock exceeds safe integer limit');
+  }
+  
+  return newStock;
 }
 
 export function removeStock(current, quantity) {
