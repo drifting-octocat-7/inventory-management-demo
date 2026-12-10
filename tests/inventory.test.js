@@ -28,10 +28,10 @@ test('reject removing stock from empty inventory', () => {
       name: 'RangeError',
       message: 'Insufficient stock'
     }
-    );
+  );
 });
 
-test('reject invalid stock values', () => {
+test('reject invalid current stock values', () => {
   for(const current of [-1, 1.5, NaN, Infinity]) {
     assert.throws(() => addStock(current, 1), RangeError);
     assert.throws(() => removeStock(current, 1), RangeError);
@@ -51,5 +51,6 @@ test('reject stock exceeding maximum safe integer', () => {
     {
       name: 'RangeError',
       message: 'Stock exceeds safe integer limit'
-    };
+    }
+  );
 });
